@@ -1,1 +1,1 @@
-pip install numpy scipy matplotlib
+pip install numpy scipy matplotlib keras tensorflow seaborn
