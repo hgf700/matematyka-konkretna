@@ -1,0 +1,99 @@
+Sieci neuronowe wielowarstwowe i algorytm propagacji wstecznej
+Sieci jednowarstwowe są w stanie rozwiązywać jedynie problemy klasyfikacji liniowo separowalnej.
+
+Algorytm uczący, znany obecnie jako propagacja wsteczna (BP – Backpropagation)
+stanowi uogólnienie reguły delta (lub LMS – Least Mean Squares) dla perceptronu jednowarstwowego. 
+Umożliwia on uwzględnienie różniczkowalnych funkcji aktywacji w sieciach wielowarstwowych.
+
+Zatem czułość neuronu w warstwie \(\ell-1\) zależy od czułości wszystkich neuronów w warstwie \(\ell\).
+
+Aby obliczyć aktualizacje wag i biasów (wyrazów wolnych), musimy wyznaczyć aktywacje oraz czułości dla 
+wszystkich warstw sieci.
+
+Funkcje aktywacji stosowane w algorytmie BP
+W sieciach neuronowych (NN) trenowanych za pomocą algorytmu propagacji wstecznej często stosuje się dwie
+funkcje aktywacji:
+1. Funkcja log-sigmoidalna (Log-Sigmoid) – jest różniczkowalna, a jej wartość zmienia się płynnie i 
+monotonicznie w zakresie od 0 do 1.
+2. Hiperboliczna funkcja sigmoidalna (tangens hiperboliczny, tanh) – jest również różniczkowalna, a jej 
+wartość zmienia się płynnie w zakresie od −1 do 1. Wartość funkcji wynosi 0 dla argumentu równego 0.
+Przyspieszanie zbieżności algorytmu BP
+
+Istnieją różne modyfikacje podstawowego algorytmu propagacji wstecznej, których celem jest przyspieszenie 
+procesu uczenia i poprawa zbieżności.
+
+Gdy docelowe wektory wyjściowe mają wartości dwubiegunowe, a funkcje aktywacji neuronów w warstwie 
+wyjściowej są hiperbolicznymi funkcjami sigmoidalnymi, pojawia się pewien problem. Wymagane wartości 
+wyjściowe, czyli −1 i +1, znajdują się w asymptotach funkcji. Oznacza to, że wartości te nigdy nie 
+zostaną osiągnięte dokładnie.
+
+W rezultacie proces zbieżności jest zazwyczaj bardzo powolny. Podobna sytuacja występuje, gdy stosuje 
+się wektory binarne wraz z binarną funkcją sigmoidalną.
+Prostym rozwiązaniem jest przyjęcie, że sieć nauczyła się określonego wektora treningowego, jeśli 
+obliczone wartości wyjściowe mieszczą się w określonym przedziale tolerancji.
+W przypadku hiperbolicznej funkcji sigmoidalnej dobrym rozwiązaniem jest zastosowanie zmodyfikowanych 
+wartości docelowych równych ±0,8.
+
+Zastosowanie wartości zmodyfikowanych, które znajdują się zbyt blisko zera, może w rzeczywistości 
+wydłużyć proces zbieżności.
+
+Funkcja arctangens
+jest czasami stosowana jako funkcja aktywacji w algorytmie BP.
+Zbliża się ona do swoich wartości asymptotycznych (ulega nasyceniu) wolniej niż hiperboliczna funkcja 
+sigmoidalna.
+Można ją odpowiednio przeskalować, tak aby jej wartości zmieniały się w zakresie od −1 do 1.
+W niektórych zastosowaniach, w których zjawisko nasycenia nie jest korzystne, można zastosować 
+nienasycającą funkcję aktywacji.
+
+Radialne funkcje bazowe (RBF – Radial Basis Functions) 
+są również wykorzystywane jako funkcje aktywacji w sieciach neuronowych.
+Funkcje te charakteryzują się nieujemnymi odpowiedziami, które są zlokalizowane wokół określonych 
+wartości wejściowych.
+Przykładem takiej funkcji jest funkcja Gaussa, zlokalizowana wokół punktu \(x=0\).
+
+Momentum (bezwładność)
+Zbieżność algorytmu jest czasami szybsza, jeśli do wzorów aktualizacji wag zostanie dodany składnik 
+momentum (bezwładności).
+W najprostszej wersji algorytmu BP z momentum składnik ten jest proporcjonalny do zmiany wag wykonanej w 
+poprzednim kroku uczenia.
+W związku z tym aktualizacje wag stanowią kombinację aktualnego kierunku gradientu oraz kierunku 
+poprzedniej aktualizacji.
+Momentum umożliwia sieci dokonywanie stosunkowo dużych korekt wag, pod warunkiem że korekty te przez 
+kilka kolejnych wzorców wejściowych odbywają się w tym samym ogólnym kierunku.
+Zapobiega również nadmiernej reakcji na błąd wynikający z pojedynczego wzorca treningowego.
+
+Batch Updating (aktualizacja wsadowa)
+W niektórych przypadkach korzystne jest zgromadzenie składników korekty wag dla kilku wzorców 
+treningowych (lub nawet dla całej epoki, jeśli zbiór treningowy nie jest zbyt duży), a następnie 
+wykonanie jednej aktualizacji każdej wagi zamiast aktualizowania wag po przedstawieniu każdego wzorca 
+osobno.
+Procedura ta wywiera efekt wygładzający na składniki korekcyjne, podobny do efektu uzyskiwanego dzięki 
+zastosowaniu momentum.
+
+Zmienne współczynniki uczenia
+Podobnie jak w przypadku klasycznej reguły delta stosowanej w sieciach jednowarstwowych, wykorzystanie 
+zmiennych współczynników uczenia może przyspieszyć proces zbieżności.
+Każda waga może mieć nawet własny współczynnik uczenia. Współczynniki te mogą zmieniać się adaptacyjnie 
+w czasie, w zależności od postępów procesu uczenia.
+
+Adaptacyjne nachylenie funkcji aktywacji
+Do funkcji aktywacji można wprowadzić regulowany parametr, który pozwala kontrolować jej nachylenie.
+Przykładowo zamiast standardowej hiperbolicznej funkcji sigmoidalnej można zastosować jej wersję z 
+regulowanym parametrem nachylenia.
+Każdy neuron może mieć własną funkcję aktywacji z indywidualnym parametrem nachylenia.
+Można wyprowadzić odpowiednie wzory aktualizacji wag, biasów oraz parametrów nachylenia.
+Parametry nachylenia są zazwyczaj inicjalizowane wartością 1, chyba że istnieją przesłanki pozwalające 
+określić ich bardziej odpowiednie wartości początkowe.
+Zastosowanie regulowanych parametrów nachylenia zwykle poprawia zbieżność algorytmu, jednak wiąże się z 
+nieco większą złożonością obliczeń wykonywanych w każdym kroku uczenia.
+
+Wielowarstwowe sieci neuronowe jako uniwersalne aproksymatory
+Jednym z zastosowań sieci neuronowych jest aproksymacja ciągłych odwzorowań.
+Można wykazać, że odpowiednio skonstruowana sieć neuronowa, składająca się z warstwy wejściowej, jednej 
+warstwy ukrytej oraz warstwy wyjściowej, może aproksymować dowolną funkcję ciągłą z zadaną dokładnością, 
+przy spełnieniu odpowiednich założeń dotyczących funkcji aktywacji i liczby neuronów.
+Właściwość ta jest znana jako twierdzenie o uniwersalnej aproksymacji.
+Przy zastosowaniu odpowiednich funkcji aktywacji oraz odpowiednio dużej liczby neuronów warstwa ukryta 
+sieci może aproksymować zarówno funkcję, jak i jej pochodną.
+Jest to szczególnie przydatne w zastosowaniach takich jak robotyka, gdzie sieć neuronowa może uczyć się 
+generowania płynnych i precyzyjnych ruchów.

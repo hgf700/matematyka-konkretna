@@ -1,0 +1,13 @@
+    Rozkład SVD
+U	(533, 533)	Informacje o strukturze wierszy obrazu
+S przed np.diag	(533,)	Wektor wartości osobliwych (jest to tablica "jednostkowa" tylko w ktorej pod 
+kontem sa liczby a reszta to 0)
+VT	(800, 800)	Informacje o strukturze kolumn obrazu
+S po np.diag	(533, 533)	Macierz diagonalna wartości osobliwych
+
+Xapprox = U[:,:r] @ S[0:r,:r] @ VT[:r,:]
+Symbol @ oznacza mnożenie macierzy
+
+dla tablicy x=533, y=800 i r jak bardzo ucinam np r = 5
+to 533*5 @ 5*5 @ 5*800 = 533*800 
+x*r @ r*r @ r*y = x*y
